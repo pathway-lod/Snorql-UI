@@ -18,6 +18,8 @@
   code { background: #f2f2f2; padding: 0.1rem 0.3rem; border-radius: 3px; }
   .comment { color: #444; margin-top: 0.3rem; }
   .parent { color: #777; font-size: 0.85rem; margin-top: 0.3rem; }
+  pre.prefixes { background: #f6f6f6; padding: 0.8rem 1rem; border-radius: 4px;
+                  font-size: 0.85rem; overflow-x: auto; }
   footer { margin-top: 2.5rem; color: #777; font-size: 0.85rem; }
   a { color: #1a6b3c; }
 </style>
@@ -34,6 +36,16 @@
   <dt>Homepage</dt><dd><a href="https://plantmetwiki.bioinformatics.nl/">https://plantmetwiki.bioinformatics.nl/</a></dd>
   <dt>RDF source</dt><dd><a href="pmw.ttl">pmw.ttl</a> (also served at this same URL for RDF-aware clients, via content negotiation)</dd>
 </dl>
+<h2>Namespaces</h2>
+<pre class="prefixes">@prefix pmw: &lt;http://rdf-plantmetwiki.bioinformatics.nl/vocab/&gt; .
+@prefix owl: &lt;http://www.w3.org/2002/07/owl#&gt; .
+@prefix rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt; .
+@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
+@prefix vann: &lt;http://purl.org/vocab/vann/&gt; .
+@prefix obo: &lt;http://purl.obolibrary.org/obo/&gt; .
+@prefix xsd: &lt;http://www.w3.org/2001/XMLSchema#&gt; .
+@prefix foaf: &lt;http://xmlns.com/foaf/0.1/&gt; .</pre>
+<h2>Terms</h2>
 <table>
   <thead><tr><th>Term</th><th>Type</th><th>Definition</th></tr></thead>
   <tbody>

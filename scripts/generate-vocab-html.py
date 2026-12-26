@@ -12,6 +12,7 @@ script, never hand-edit vocab/index.html directly.
 Usage:
     python3 scripts/generate-vocab-html.py
 """
+import re
 from pathlib import Path
 
 from rdflib import Graph, Namespace, OWL, RDF, RDFS
@@ -48,7 +49,11 @@ def term_row(g, term, kind):
     </tr>"""
 
 
+PREFIX_RE = re.compile(r"^@prefix\s+(\w*):\s+<([^>]+)>\s*\.", re.MULTILINE)
+
+
 def main():
+    ttl_text = TTL_PATH.read_text()
     g = Graph()
     g.parse(TTL_PATH, format="turtle")
 
@@ -69,6 +74,11 @@ def main():
     classes = sorted(g.subjects(RDF.type, OWL.Class), key=str)
     object_props = sorted(g.subjects(RDF.type, OWL.ObjectProperty), key=str)
     datatype_props = sorted(g.subjects(RDF.type, OWL.DatatypeProperty), key=str)
+
+    prefix_lines = "\n".join(
+        f"@prefix {esc(p)}: &lt;{esc(ns)}&gt; ."
+        for p, ns in PREFIX_RE.findall(ttl_text)
+    )
 
     rows = []
     for c in classes:
@@ -98,6 +108,8 @@ def main():
   code {{ background: #f2f2f2; padding: 0.1rem 0.3rem; border-radius: 3px; }}
   .comment {{ color: #444; margin-top: 0.3rem; }}
   .parent {{ color: #777; font-size: 0.85rem; margin-top: 0.3rem; }}
+  pre.prefixes {{ background: #f6f6f6; padding: 0.8rem 1rem; border-radius: 4px;
+                  font-size: 0.85rem; overflow-x: auto; }}
   footer {{ margin-top: 2.5rem; color: #777; font-size: 0.85rem; }}
   a {{ color: #1a6b3c; }}
 </style>
@@ -114,6 +126,9 @@ def main():
   <dt>Homepage</dt><dd><a href="{esc(homepage)}">{esc(homepage)}</a></dd>
   <dt>RDF source</dt><dd><a href="pmw.ttl">pmw.ttl</a> (also served at this same URL for RDF-aware clients, via content negotiation)</dd>
 </dl>
+<h2>Namespaces</h2>
+<pre class="prefixes">{prefix_lines}</pre>
+<h2>Terms</h2>
 <table>
   <thead><tr><th>Term</th><th>Type</th><th>Definition</th></tr></thead>
   <tbody>{"".join(rows)}
