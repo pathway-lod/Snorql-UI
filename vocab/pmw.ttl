@@ -11,8 +11,14 @@
 # classes from map-to-rdf, GPML property layer from gpml-to-rdf).
 # - Loaded into graph/vocabularies by scripts/load-graphs/load-vocabularies.sh
 #   so every class and property has an rdfs:label.
-# - Served as Turtle at the namespace URI /vocab/ (httpd-proxy.conf), which
-#   is what Linked Open Vocabularies (LOV) needs to accept a submission.
+# - Published at its own namespace URI (http://rdf-plantmetwiki.bioinformatics.nl/vocab/)
+#   following the W3C vocabulary-publishing recipe (https://www.w3.org/TR/swbp-vocab-pub/):
+#   content-negotiated between this Turtle file and the generated vocab/index.html,
+#   see httpd-proxy.conf. This dereferenceable publication, not just the
+#   SPARQL-queryable graph/vocabularies copy, is what Linked Open Vocabularies
+#   (LOV) needs to accept a submission.
+# - If you edit this file, regenerate vocab/index.html by running
+#   `python3 scripts/generate-vocab-html.py` -- never hand-edit that HTML file.
 
 <http://rdf-plantmetwiki.bioinformatics.nl/vocab/> a owl:Ontology ;
     rdfs:label "PlantMetWiki vocabulary"@en ;
